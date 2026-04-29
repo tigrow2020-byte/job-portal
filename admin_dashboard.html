@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard — TalentBridge{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-inner">
+        <h1>Admin <em>Dashboard</em></h1>
+        <p>Manage jobs and review applications.</p>
+    </div>
+    <a href="{{ url_for('post_job') }}" class="btn-nav" style="margin-top:1rem;">+ Post New Job</a>
+</div>
+
+<div class="dashboard-page">
+    <div class="dash-stats">
+        <div class="dash-stat">
+            <span class="dash-num">{{ stats.jobs }}</span>
+            <span class="dash-label">Active Jobs</span>
+        </div>
+        <div class="dash-stat">
+            <span class="dash-num">{{ stats.applications }}</span>
+            <span class="dash-label">Applications</span>
+        </div>
+        <div class="dash-stat">
+            <span class="dash-num">{{ stats.pending }}</span>
+            <span class="dash-label">Pending Review</span>
+        </div>
+        <div class="dash-stat">
+            <span class="dash-num">{{ stats.users }}</span>
+            <span class="dash-label">Candidates</span>
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <h2 class="admin-section-title">Job Listings</h2>
+        <div class="admin-table-wrap">
+            <table class="applications-table">
+                <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Company</th>
+                        <th>Location</th>
+                        <th>Posted</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for job in jobs %}
+                <tr>
+                    <td><strong>{{ job.title }}</strong></td>
+                    <td>{{ job.company }}</td>
+                    <td>{{ job.location }}</td>
+                    <td>{{ job.posted_date }}</td>
+                    <td>
+                        <div class="admin-row-actions">
+                            <a href="{{ url_for('edit_job', job_id=job.id) }}" class="btn-edit-sm">Edit</a>
+                            <form method="post" action="{{ url_for('delete_job', job_id=job.id) }}" style="display:inline" onsubmit="return confirm('Delete this job and all applications?')">
+                                <button class="btn-delete-sm">Delete</button>
+                            </form>
+                            <a href="{{ url_for('job_detail', job_id=job.id) }}" class="table-link">View</a>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <div class="admin-section">
+        <h2 class="admin-section-title">All Applications</h2>
+        {% if apps %}
+        <div class="admin-table-wrap">
+            <table class="applications-table">
+                <thead>
+                    <tr>
+                        <th>Applicant</th>
+                        <th>Email</th>
+                        <th>Job</th>
+                        <th>Status</th>
+                        <th>Update Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                {% for app in apps %}
+                <tr>
+                    <td><strong>{{ app.applicant_name }}</strong></td>
+                    <td>{{ app.email }}</td>
+                    <td>{{ app.job_title }}</td>
+                    <td><span class="status-badge status-{{ app.status }}">{{ app.status|capitalize }}</span></td>
+                    <td>
+                        <form method="post" action="{{ url_for('update_status', app_id=app.id) }}" class="status-form">
+                            <select name="status" onchange="this.form.submit()">
+                                <option value="pending" {% if app.status=='pending' %}selected{% endif %}>Pending</option>
+                                <option value="reviewing" {% if app.status=='reviewing' %}selected{% endif %}>Reviewing</option>
+                                <option value="accepted" {% if app.status=='accepted' %}selected{% endif %}>Accepted</option>
+                                <option value="rejected" {% if app.status=='rejected' %}selected{% endif %}>Rejected</option>
+                            </select>
+                        </form>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+        {% else %}
+        <div class="empty-state"><div class="empty-icon">📭</div><p>No applications yet.</p></div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

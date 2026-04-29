@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Browse Jobs — TalentBridge{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-inner">
+        <h1>Browse <em>All Jobs</em></h1>
+        <p>{{ jobs|length }} position{% if jobs|length != 1 %}s{% endif %} available{% if title or location %} matching your search{% endif %}</p>
+    </div>
+</div>
+
+<div class="jobs-page">
+    <aside class="search-sidebar">
+        <div class="sidebar-card">
+            <h3>Filter Jobs</h3>
+            <form action="{{ url_for('jobs') }}" method="get">
+                <div class="filter-group">
+                    <label>Job Title / Keyword</label>
+                    <input type="text" name="title" value="{{ title }}" placeholder="e.g. Python Developer">
+                </div>
+                <div class="filter-group">
+                    <label>Location</label>
+                    <input type="text" name="location" value="{{ location }}" placeholder="e.g. New York or Remote">
+                </div>
+                <button type="submit" class="btn-filter">Apply Filters</button>
+                {% if title or location %}
+                <a href="{{ url_for('jobs') }}" class="btn-clear">Clear Filters</a>
+                {% endif %}
+            </form>
+        </div>
+
+        <div class="sidebar-card sidebar-tip">
+            <div class="tip-icon">💡</div>
+            <p>Use keywords like "remote", "senior", or specific technologies to narrow your search.</p>
+        </div>
+    </aside>
+
+    <div class="jobs-list-area">
+        {% if jobs %}
+            <div class="jobs-list">
+            {% for job in jobs %}
+                <div class="job-list-card">
+                    <div class="jlc-left">
+                        <div class="company-avatar-sm">{{ job.company[0] }}</div>
+                    </div>
+                    <div class="jlc-body">
+                        <a href="{{ url_for('job_detail', job_id=job.id) }}" class="jlc-title">{{ job.title }}</a>
+                        <div class="jlc-meta">
+                            <span>🏢 {{ job.company }}</span>
+                            <span>📍 {{ job.location }}</span>
+                            {% if job.salary %}<span>💰 {{ job.salary }}</span>{% endif %}
+                            <span>📅 {{ job.posted_date }}</span>
+                        </div>
+                        <p class="jlc-desc">{{ job.description[:150] }}...</p>
+                        <div class="jlc-tags">
+                            <span class="job-tag">Full-time</span>
+                        </div>
+                    </div>
+                    <div class="jlc-right">
+                        <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn-apply">View & Apply</a>
+                    </div>
+                </div>
+            {% endfor %}
+            </div>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">🔍</div>
+                <h3>No jobs found</h3>
+                <p>Try adjusting your search criteria or <a href="{{ url_for('jobs') }}">view all jobs</a>.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,62 @@
+{% extends 'base.html' %}
+{% block title %}{{ job.title }} at {{ job.company }} — TalentBridge{% endblock %}
+{% block content %}
+
+<div class="detail-page">
+    <div class="detail-main">
+        <div class="back-link"><a href="{{ url_for('jobs') }}">← Back to Jobs</a></div>
+
+        <div class="detail-header">
+            <div class="company-avatar-lg">{{ job.company[0] }}</div>
+            <div class="detail-header-info">
+                <span class="detail-company">{{ job.company }}</span>
+                <h1 class="detail-title">{{ job.title }}</h1>
+                <div class="detail-meta">
+                    <span>📍 {{ job.location }}</span>
+                    {% if job.salary %}<span>💰 {{ job.salary }}</span>{% endif %}
+                    <span>📅 Posted {{ job.posted_date }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="detail-body">
+            <h2>About This Role</h2>
+            <div class="detail-description">
+                {{ job.description | replace('\n', '<br>') | safe }}
+            </div>
+        </div>
+    </div>
+
+    <aside class="detail-sidebar">
+        <div class="sidebar-card apply-card">
+            <h3>Ready to Apply?</h3>
+            <div class="job-quick-info">
+                <div><label>Company</label><span>{{ job.company }}</span></div>
+                <div><label>Location</label><span>{{ job.location }}</span></div>
+                {% if job.salary %}
+                <div><label>Salary</label><span>{{ job.salary }}</span></div>
+                {% endif %}
+                <div><label>Type</label><span>Full-time</span></div>
+                <div><label>Posted</label><span>{{ job.posted_date }}</span></div>
+            </div>
+
+            {% if session.get('role') == 'admin' %}
+                <div class="admin-actions-detail">
+                    <a href="{{ url_for('edit_job', job_id=job.id) }}" class="btn-edit-detail">Edit Job</a>
+                    <form method="post" action="{{ url_for('delete_job', job_id=job.id) }}" onsubmit="return confirm('Delete this job?')">
+                        <button type="submit" class="btn-delete-detail">Delete Job</button>
+                    </form>
+                </div>
+            {% elif applied %}
+                <div class="applied-badge">✓ Application Submitted</div>
+            {% elif session.get('user_id') %}
+                <a href="{{ url_for('apply', job_id=job.id) }}" class="btn-apply-main">Apply Now →</a>
+            {% else %}
+                <a href="{{ url_for('login') }}" class="btn-apply-main">Login to Apply →</a>
+                <p class="apply-note">Don't have an account? <a href="{{ url_for('register') }}">Sign up free</a></p>
+            {% endif %}
+        </div>
+    </aside>
+</div>
+
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends 'base.html' %}
+{% block title %}{% if editing %}Edit Job{% else %}Post a Job{% endif %} — TalentBridge{% endblock %}
+{% block content %}
+
+<div class="auth-page">
+    <div class="auth-container" style="max-width: 680px">
+        <div class="auth-brand">
+            <span class="auth-logo">Talent<b>Bridge</b></span>
+            <p>{% if editing %}Update the job listing details.{% else %}Add a new job opportunity.{% endif %}</p>
+        </div>
+        <div class="form-card">
+            <h2>{% if editing %}Edit Job Listing{% else %}Post a New Job{% endif %}</h2>
+            <p class="form-sub"><a href="{{ url_for('admin_dashboard') }}">← Back to Admin</a></p>
+
+            <form method="post">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Job Title *</label>
+                        <input type="text" name="title" value="{% if job %}{{ job.title }}{% endif %}" placeholder="e.g. Senior Python Developer" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Company Name *</label>
+                        <input type="text" name="company" value="{% if job %}{{ job.company }}{% endif %}" placeholder="e.g. TechCorp Inc." required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Location *</label>
+                        <input type="text" name="location" value="{% if job %}{{ job.location }}{% endif %}" placeholder="e.g. San Francisco, CA or Remote" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Salary Range</label>
+                        <input type="text" name="salary" value="{% if job %}{{ job.salary }}{% endif %}" placeholder="e.g. $100,000 - $130,000">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Job Description *</label>
+                    <textarea name="description" rows="8" placeholder="Describe the role, responsibilities, requirements, and what makes it great..." required>{% if job %}{{ job.description }}{% endif %}</textarea>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('admin_dashboard') }}" class="btn-back-form">Cancel</a>
+                    <button type="submit" class="btn-submit">{% if editing %}Update Job →{% else %}Post Job →{% endif %}</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

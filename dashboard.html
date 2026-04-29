@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block title %}My Applications — TalentBridge{% endblock %}
+{% block content %}
+
+<div class="page-header">
+    <div class="page-header-inner">
+        <h1>My <em>Applications</em></h1>
+        <p>Track the status of your job applications.</p>
+    </div>
+</div>
+
+<div class="dashboard-page">
+    <div class="dash-stats">
+        <div class="dash-stat">
+            <span class="dash-num">{{ applications|length }}</span>
+            <span class="dash-label">Total Applied</span>
+        </div>
+        <div class="dash-stat">
+            <span class="dash-num">{{ applications|selectattr('status','equalto','pending')|list|length }}</span>
+            <span class="dash-label">Pending</span>
+        </div>
+        <div class="dash-stat">
+            <span class="dash-num">{{ applications|selectattr('status','equalto','reviewing')|list|length }}</span>
+            <span class="dash-label">Reviewing</span>
+        </div>
+        <div class="dash-stat">
+            <span class="dash-num">{{ applications|selectattr('status','equalto','accepted')|list|length }}</span>
+            <span class="dash-label">Accepted</span>
+        </div>
+    </div>
+
+    {% if applications %}
+    <div class="applications-table-wrap">
+        <table class="applications-table">
+            <thead>
+                <tr>
+                    <th>Job Title</th>
+                    <th>Company</th>
+                    <th>Location</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for app in applications %}
+                <tr>
+                    <td><strong>{{ app.title }}</strong></td>
+                    <td>{{ app.company }}</td>
+                    <td>{{ app.location }}</td>
+                    <td><span class="status-badge status-{{ app.status }}">{{ app.status|capitalize }}</span></td>
+                    <td><a href="{{ url_for('job_detail', job_id=app.job_id) }}" class="table-link">View Job →</a></td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon">📋</div>
+        <h3>No applications yet</h3>
+        <p>Start applying to jobs to track your progress here.</p>
+        <a href="{{ url_for('jobs') }}" class="btn-apply">Browse Jobs →</a>
+    </div>
+    {% endif %}
+</div>
+
+{% endblock %}

@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block title %}Sign Up — TalentBridge{% endblock %}
+{% block content %}
+
+<div class="auth-page">
+    <div class="auth-container">
+        <div class="auth-brand">
+            <span class="auth-logo">Talent<b>Bridge</b></span>
+            <p>Join thousands of professionals finding their dream role.</p>
+        </div>
+        <div class="form-card">
+            <h2>Create Your Account</h2>
+            <p class="form-sub">Already have an account? <a href="{{ url_for('login') }}">Sign in</a></p>
+
+            <form method="post">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" name="name" placeholder="Jane Doe" required>
+                </div>
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" name="email" placeholder="you@example.com" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" name="password" placeholder="Min. 6 characters" required>
+                </div>
+                <div class="form-group">
+                    <label>Confirm Password</label>
+                    <input type="password" name="confirm_password" placeholder="Repeat your password" required>
+                </div>
+                <button type="submit" class="btn-submit">Create Account →</button>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% block title %}Apply — {{ job.title }} at {{ job.company }}{% endblock %}
+{% block content %}
+
+<div class="auth-page">
+    <div class="apply-container">
+        <div class="apply-job-info">
+            <div class="company-avatar">{{ job.company[0] }}</div>
+            <div>
+                <div class="apply-company">{{ job.company }}</div>
+                <div class="apply-job-title">{{ job.title }}</div>
+                <div class="apply-location">📍 {{ job.location }}</div>
+            </div>
+        </div>
+
+        <div class="form-card">
+            <h2>Submit Your Application</h2>
+            <p class="form-sub">Tell us why you're the perfect fit for this role.</p>
+
+            <form method="post">
+                <div class="form-group">
+                    <label>Your Resume / Cover Letter *</label>
+                    <textarea name="resume" rows="8" placeholder="Paste your resume, describe your experience, or write a cover letter...&#10;&#10;Include:&#10;• Relevant work experience&#10;• Key skills and technologies&#10;• Why you're excited about this role&#10;• Contact information" required></textarea>
+                    <small>Be specific about your experience and why you're a great fit.</small>
+                </div>
+
+                <div class="form-actions">
+                    <a href="{{ url_for('job_detail', job_id=job.id) }}" class="btn-back-form">← Cancel</a>
+                    <button type="submit" class="btn-submit">Submit Application →</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

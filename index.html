@@ -1,0 +1,118 @@
+{% extends 'base.html' %}
+{% block title %}TalentBridge — Find Your Next Role{% endblock %}
+{% block content %}
+
+<section class="hero">
+    <div class="hero-bg-shape"></div>
+    <div class="hero-content">
+        <div class="hero-badge">✦ Now Hiring Across 50+ Industries</div>
+        <h1 class="hero-title">Find the Job<br><em>You Actually Want</em></h1>
+        <p class="hero-sub">Thousands of opportunities from companies that value your craft. No fluff, just roles worth pursuing.</p>
+        <form class="hero-search" action="{{ url_for('jobs') }}" method="get">
+            <div class="search-field">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <input type="text" name="title" placeholder="Job title or keyword...">
+            </div>
+            <div class="search-field">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+                <input type="text" name="location" placeholder="City or remote...">
+            </div>
+            <button type="submit" class="btn-search">Search Jobs</button>
+        </form>
+        <div class="hero-tags">
+            <span>Popular:</span>
+            <a href="{{ url_for('jobs', title='Developer') }}">Developer</a>
+            <a href="{{ url_for('jobs', title='Designer') }}">Designer</a>
+            <a href="{{ url_for('jobs', title='Data') }}">Data Science</a>
+            <a href="{{ url_for('jobs', location='Remote') }}">Remote</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <div class="floating-card fc1">
+            <div class="fc-dot green"></div>
+            <div><strong>New Match</strong><br><small>Senior Dev role in SF</small></div>
+        </div>
+        <div class="floating-card fc2">
+            <div class="fc-dot blue"></div>
+            <div><strong>Application Sent</strong><br><small>Status: Under Review</small></div>
+        </div>
+        <div class="hero-circle">
+            <div class="hero-circle-inner">
+                <span class="circle-num">{{ stats.jobs }}</span>
+                <span class="circle-label">Open Roles</span>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="stats-bar">
+    <div class="stat-item">
+        <span class="stat-num">{{ stats.jobs }}+</span>
+        <span class="stat-label">Live Jobs</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-num">{{ stats.users }}+</span>
+        <span class="stat-label">Candidates</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-num">{{ stats.applications }}+</span>
+        <span class="stat-label">Applications</span>
+    </div>
+    <div class="stat-divider"></div>
+    <div class="stat-item">
+        <span class="stat-num">50+</span>
+        <span class="stat-label">Industries</span>
+    </div>
+</section>
+
+<section class="featured-jobs">
+    <div class="section-header">
+        <div>
+            <div class="section-eyebrow">✦ Latest Opportunities</div>
+            <h2 class="section-title">Featured Jobs</h2>
+        </div>
+        <a href="{{ url_for('jobs') }}" class="btn-outline">View All Jobs →</a>
+    </div>
+    <div class="jobs-grid">
+        {% for job in jobs %}
+        <a href="{{ url_for('job_detail', job_id=job.id) }}" class="job-card">
+            <div class="job-card-top">
+                <div class="company-avatar">{{ job.company[0] }}</div>
+                <div class="job-card-meta">
+                    <span class="job-company">{{ job.company }}</span>
+                    <span class="job-location">📍 {{ job.location }}</span>
+                </div>
+                <div class="job-date">{{ job.posted_date }}</div>
+            </div>
+            <h3 class="job-title">{{ job.title }}</h3>
+            <p class="job-desc">{{ job.description[:110] }}...</p>
+            {% if job.salary %}
+            <div class="job-salary">💰 {{ job.salary }}</div>
+            {% endif %}
+            <div class="job-card-footer">
+                <span class="job-tag">Full-time</span>
+                <span class="apply-link">Apply Now →</span>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="cta-section">
+    <div class="cta-inner">
+        <div class="cta-text">
+            <h2>Ready to Take the Next Step?</h2>
+            <p>Join thousands of professionals who found their dream role on TalentBridge.</p>
+        </div>
+        <div class="cta-actions">
+            {% if not session.get('user_id') %}
+            <a href="{{ url_for('register') }}" class="btn-cta">Create Free Account</a>
+            {% endif %}
+            <a href="{{ url_for('jobs') }}" class="btn-cta-outline">Browse All Jobs</a>
+        </div>
+    </div>
+</section>
+
+{% endblock %}
